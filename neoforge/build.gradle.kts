@@ -1,32 +1,36 @@
 plugins {
 	`multiloader-loader`
-	id("net.neoforged.gradle.userdev") version "7.1.39"
+	id("net.neoforged.moddev") version "2.0.149"
+}
+
+neoForge {
+	version = versionedProp("neoforge")
+
+	accessTransformers.from(project.file("src/main/resources/META-INF/accesstransformer.cfg"))
+
+	runs {
+		register("client") {
+			client()
+			ideName = "NeoForge Client (${project.path})"
+			gameDirectory = project.file("run")
+		}
+		register("server") {
+			server()
+			ideName = "NeoForge Server (${project.path})"
+			gameDirectory = project.file("run")
+		}
+	}
+
+	mods {
+		register("villagerconfig") {
+			sourceSet(sourceSets.main.get())
+		}
+	}
 }
 
 dependencies {
-	implementation("net.neoforged:neoforge:${versionedProp("neoforge")}")
 	implementation(jarJar("blue.endless:jankson:${versionedProp("jankson")}")!!)
 	implementation("me.shedaniel.cloth:cloth-config-neoforge:${versionedProp("cloth_config")}")
-}
-
-minecraft {
-	accessTransformers {
-		file(project.file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
-	}
-}
-
-runs {
-	named("client") {
-		ideRunName = "NeoForge Client (${path})"
-	}
-	named("server") {
-		ideRunName = "NeoForge Server (${path})"
-	}
-
-	configureEach {
-		modSource(project.sourceSets.main.get())
-		workingDirectory("run")
-	}
 }
 
 sourceSets.main {
@@ -40,5 +44,5 @@ tasks {
 }
 
 publishMods {
-	file.set(tasks.jarJar.get().archiveFile)
+	file.set(tasks.jar.get().archiveFile)
 }

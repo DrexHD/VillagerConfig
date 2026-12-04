@@ -1,7 +1,9 @@
 package me.drex.villagerconfig.common.mixin;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.util.Mth;
+//? if < 26.4 {
+/*import net.minecraft.util.Mth;
+*///? }
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.objectweb.asm.Opcodes;
@@ -36,7 +38,12 @@ public abstract class MerchantOfferMixin {
     public void adjustSpecialPrice(MerchantOffer tradeOffer, int increment) {
         int maxDiscount = (int) ((this.baseCostA.count()) * -(CONFIG.features.maxDiscount / 100));
         int maxRaise = (int) ((this.baseCostA.count()) * (CONFIG.features.maxRaise / 100));
-        tradeOffer.setSpecialPriceDiff(Mth.clamp(tradeOffer.getSpecialPriceDiff() + increment, maxDiscount, maxRaise));
+        int value = tradeOffer.getSpecialPriceDiff() + increment;
+        //? if >= 26.4 {
+        tradeOffer.setSpecialPriceDiff(Math.clamp(value, maxDiscount, maxRaise));
+        //? } else {
+        /*tradeOffer.setSpecialPriceDiff(Mth.clamp(value, maxDiscount, maxRaise));
+        *///? }
     }
 
     @Inject(

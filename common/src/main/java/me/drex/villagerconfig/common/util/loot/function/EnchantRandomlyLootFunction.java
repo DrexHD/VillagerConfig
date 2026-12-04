@@ -79,6 +79,12 @@ public class EnchantRandomlyLootFunction extends LootItemConditionalFunction {
         return CODEC;
     }
 
+    //? if >= 26.4 {
+    @Override
+    protected void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {
+    }
+
+    //? }
     @Override
     protected @NotNull ItemStack run(@NotNull ItemStack stack, LootContext context) {
         RandomSource randomSource = context.getRandom();

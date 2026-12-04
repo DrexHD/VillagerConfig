@@ -53,6 +53,12 @@ public class SetDyeFunction extends LootItemConditionalFunction {
         return CODEC;
     }
 
+    //? if >= 26.4 {
+    @Override
+    protected void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {
+    }
+
+    //? }
     @Override
     protected @NotNull ItemStack run(@NotNull ItemStack stack, @NotNull LootContext context) {
         if (!add) {

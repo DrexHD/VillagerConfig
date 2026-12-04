@@ -12,7 +12,9 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 //? }
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.util.Mth;
+//? if < 26.4 {
+/*import net.minecraft.util.Mth;
+ *///? }
 import net.minecraft.util.Util;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.server.level.ServerLevel;
@@ -218,7 +220,11 @@ public class BehaviorTrade {
 
     private static ItemCost convertToCost(ItemStack stack, int additionalCost) {
         stack.setCount(stack.count() + additionalCost);
-        int count = Mth.clamp(stack.count(), 0, stack.getItem().getDefaultMaxStackSize());
+        //? if >= 26.4 {
+        int count = Math.clamp(stack.count(), 0, stack.getItem().getDefaultMaxStackSize());
+        //? } else {
+        /*int count = Mth.clamp(stack.count(), 0, stack.getItem().getDefaultMaxStackSize());
+        *///? }
         ItemCost itemCost = new ItemCost(stack.getItem(), count);
         return itemCost.withComponents(builder -> {
             //? if >= 26.3 {

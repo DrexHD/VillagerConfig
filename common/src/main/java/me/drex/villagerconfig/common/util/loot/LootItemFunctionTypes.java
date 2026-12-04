@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import me.drex.villagerconfig.common.util.loot.function.EnchantRandomlyLootFunction;
 import me.drex.villagerconfig.common.util.loot.function.SetDyeFunction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
@@ -13,7 +14,11 @@ import static me.drex.villagerconfig.common.VillagerConfig.MOD_ID;
 public class LootItemFunctionTypes {
 
     //? if >= 26.3 {
-    public static void init(Registry<MapCodec<? extends LootItemFunction>> registry) {
+    //? if >= 26.4 {
+    public static void init(WritableRegistry<MapCodec<? extends LootItemFunction>> registry) {
+    //? } else {
+    /*public static void init(Registry<MapCodec<? extends LootItemFunction>> registry) {
+    *///? }
         Registry.register(registry, Identifier.fromNamespaceAndPath(MOD_ID, "set_dye"), SetDyeFunction.CODEC);
         Registry.register(registry, Identifier.fromNamespaceAndPath(MOD_ID, "enchant_randomly"), EnchantRandomlyLootFunction.CODEC);
     }

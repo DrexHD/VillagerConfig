@@ -1,6 +1,9 @@
 package me.drex.villagerconfig.common.commands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+//? if < 26.4 {
+/*import com.mojang.brigadier.arguments.IntegerArgumentType;
+*///? }
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.drex.villagerconfig.common.VillagerConfig;
@@ -15,7 +18,10 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceArgument;
+import com.mojang.brigadier.arguments.ArgumentType;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -37,17 +43,17 @@ public class TestCommand {
         return Commands.literal("test")
             .then(Commands.literal("villager")
                 .then(
-                    Commands.argument("profession", ResourceArgument.resource(commandBuildContext, Registries.VILLAGER_PROFESSION))
+                    Commands.argument("profession", resource(commandBuildContext, Registries.VILLAGER_PROFESSION))
                         .executes(context ->
                             testVillager(
                                 context.getSource(),
-                                commandBuildContext.getOrThrow(VillagerType.PLAINS),
+                                plains(commandBuildContext, context.getSource()),
                                 ResourceArgument.getResource(context, "profession", Registries.VILLAGER_PROFESSION),
                                 -1
                             )
                         )
                         .then(
-                            Commands.argument("type", ResourceArgument.resource(commandBuildContext, Registries.VILLAGER_TYPE))
+                            Commands.argument("type", resource(commandBuildContext, Registries.VILLAGER_TYPE))
                                 .executes(context ->
                                     testVillager(
                                         context.getSource(),
@@ -57,13 +63,13 @@ public class TestCommand {
                                     )
                                 )
                                 .then(
-                                    Commands.argument("level", IntegerArgumentType.integer(1))
+                                    Commands.argument("level", integer(1))
                                         .executes(context ->
                                             testVillager(
                                                 context.getSource(),
                                                 ResourceArgument.getResource(context, "type", Registries.VILLAGER_TYPE),
                                                 ResourceArgument.getResource(context, "profession", Registries.VILLAGER_PROFESSION)
-                                                , IntegerArgumentType.getInteger(context, "level")
+                                                , getInteger(context, "level")
                                             )
                                         )
                                 )
@@ -73,6 +79,38 @@ public class TestCommand {
                 Commands.literal(TradeProvider.WANDERING_TRADER_ID.getPath())
                     .executes(context -> testWanderingTrader(context.getSource()))
             );
+    }
+
+    private static ArgumentType<Integer> integer(int min) {
+        //? if >= 26.4 {
+        return net.minecraft.commands.arguments.IntegerArgument.integer(min);
+        //? } else {
+        /*return IntegerArgumentType.integer(min);
+        *///? }
+    }
+
+    private static int getInteger(CommandContext<CommandSourceStack> context, String name) {
+        //? if >= 26.4 {
+        return net.minecraft.commands.arguments.IntegerArgument.getInteger(context, name);
+        //? } else {
+        /*return IntegerArgumentType.getInteger(context, name);
+        *///? }
+    }
+
+    private static <T> ArgumentType<?> resource(CommandBuildContext commandBuildContext, ResourceKey<? extends Registry<T>> key) {
+        //? if >= 26.4 {
+        return ResourceArgument.resource(key);
+        //? } else {
+        /*return ResourceArgument.resource(commandBuildContext, key);
+        *///? }
+    }
+
+    private static Holder<VillagerType> plains(CommandBuildContext commandBuildContext, CommandSourceStack source) {
+        //? if >= 26.4 {
+        return source.getServer().registryAccess().lookupOrThrow(Registries.VILLAGER_TYPE).getOrThrow(VillagerType.PLAINS);
+        //? } else {
+        /*return commandBuildContext.getOrThrow(VillagerType.PLAINS);
+        *///? }
     }
 
     private static int testVillager(CommandSourceStack source, Holder<VillagerType> villagerType, Holder.Reference<VillagerProfession> professionHolder, int level) throws CommandSyntaxException {
