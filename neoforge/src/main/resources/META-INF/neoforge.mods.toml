@@ -10,6 +10,7 @@ displayName = "VillagerConfig"
 authors = "Drex"
 description = "A mod to completely customize villagers."
 logoFile = "assets/villagerconfig/icon.png"
+iconFile = "assets/villagerconfig/icon.png"
 logoBlur = false
 displayURL = "https://github.com/DrexHD/VillagerConfig"
 

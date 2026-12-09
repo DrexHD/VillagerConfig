@@ -1,6 +1,6 @@
 plugins {
 	`multiloader-loader`
-	id("net.neoforged.moddev") version "2.0.149"
+	id("net.neoforged.moddev") version "2.0.150"
 }
 
 neoForge {
